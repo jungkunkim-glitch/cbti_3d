@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>간단 테스트</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .box {
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; }
+        .emoji { font-size: 48px; margin: 20px 0; }
+        button {
+            background: linear-gradient(135deg, #FFB347, #FF6B9D);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+        }
+        button:hover { transform: translateY(-2px); }
+        .status {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎮 CBTI 게임</h1>
+        <div class="emoji">✅</div>
+        <div class="status">서버 연결 성공!</div>
+        <p><strong>이 페이지가 보인다면:</strong></p>
+        <p>✓ CloudFront → 서버 연결 정상</p>
+        <p>✓ HTML 파일 서빙 정상</p>
+        <p>✓ CSS 적용 정상</p>
+        <hr style="margin: 20px 0;">
+        <p style="color: #f44336; font-weight: bold;">
+            메인 페이지에서 흰 화면이 보이는 이유:
+        </p>
+        <p style="font-size: 14px;">
+            → React/Three.js 로딩 실패<br>
+            → JavaScript 에러 발생
+        </p>
+        <button onclick="testJS()">JavaScript 테스트</button>
+        <button onclick="location.href='/test.html'">상세 테스트</button>
+        <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        function testJS() {
+            const result = document.getElementById('result');
+            result.style.background = '#4CAF50';
+            result.style.color = 'white';
+            result.style.padding = '10px';
+            result.style.borderRadius = '5px';
+            result.textContent = '✓ JavaScript 실행 성공!';
+            console.log('✓ JavaScript working!');
+        }
+    </script>
+</body>
+</html>
